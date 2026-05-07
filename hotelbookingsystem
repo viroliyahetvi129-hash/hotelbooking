@@ -1,0 +1,133 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_ROOMS 5
+
+struct Hotel {
+    int roomNumber;
+    char customerName[50];
+    int days;
+    float bill;
+    int booked;
+};
+
+struct Hotel rooms[MAX_ROOMS];
+
+// Function to initialize rooms
+void initializeRooms() {
+    for(int i = 0; i < MAX_ROOMS; i++) {
+        rooms[i].roomNumber = i + 1;
+        rooms[i].booked = 0;
+    }
+}
+
+// Function to display all rooms
+void displayRooms() {
+    printf("\n----- Room Status -----\n");
+    for(int i = 0; i < MAX_ROOMS; i++) {
+        printf("Room %d : ", rooms[i].roomNumber);
+
+        if(rooms[i].booked)
+            printf("Booked by %s\n", rooms[i].customerName);
+        else
+            printf("Available\n");
+    }
+}
+
+// Function to book a room
+void bookRoom() {
+    int room;
+    printf("\nEnter room number to book (1-%d): ", MAX_ROOMS);
+    scanf("%d", &room);
+
+    if(room < 1 || room > MAX_ROOMS) {
+        printf("Invalid room number!\n");
+        return;
+    }
+
+    if(rooms[room - 1].booked) {
+        printf("Room already booked!\n");
+        return;
+    }
+
+    printf("Enter customer name: ");
+    scanf(" %[^\n]", rooms[room - 1].customerName);
+
+    printf("Enter number of days: ");
+    scanf("%d", &rooms[room - 1].days);
+
+    rooms[room - 1].bill = rooms[room - 1].days * 1500; // Room charge per day
+    rooms[room - 1].booked = 1;
+
+    printf("Room booked successfully!\n");
+}
+
+// Function to checkout room
+void checkoutRoom() {
+    int room;
+
+    printf("\nEnter room number for checkout: ");
+    scanf("%d", &room);
+
+    if(room < 1 || room > MAX_ROOMS) {
+        printf("Invalid room number!\n");
+        return;
+    }
+
+    if(!rooms[room - 1].booked) {
+        printf("Room is already empty!\n");
+        return;
+    }
+
+    printf("\n----- Customer Bill -----\n");
+    printf("Customer Name : %s\n", rooms[room - 1].customerName);
+    printf("Room Number   : %d\n", rooms[room - 1].roomNumber);
+    printf("Days Stayed   : %d\n", rooms[room - 1].days);
+    printf("Total Bill    : Rs. %.2f\n", rooms[room - 1].bill);
+
+    rooms[room - 1].booked = 0;
+
+    printf("Checkout completed successfully!\n");
+}
+
+// Main function
+int main() {
+    int choice;
+
+    initializeRooms();
+
+    while(1) {
+        printf("\n===== HOTEL BOOKING SYSTEM =====\n");
+        printf("1. Display Rooms\n");
+        printf("2. Book Room\n");
+        printf("3. Checkout Room\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                displayRooms();
+                break;
+
+            case 2:
+                bookRoom();
+                break;
+
+            case 3:
+                checkoutRoom();
+                break;
+
+            case 4:
+                printf("Thank You!\n");
+                exit(0);
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
